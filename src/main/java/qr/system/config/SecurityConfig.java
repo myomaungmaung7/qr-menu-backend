@@ -28,7 +28,14 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/orders/**", "/api/menu/**", "/api/tables/**").permitAll()
+                        .requestMatchers(
+                                "/api/v1/orders/**",
+                                "/api/v1/menu/**",
+                                "/api/v1/tables/**",
+                                "/api/orders/**",
+                                "/api/menu/**",
+                                "/api/tables/**"
+                        ).permitAll()
                         .anyRequest().denyAll()
                 );
 
